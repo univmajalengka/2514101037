@@ -1,0 +1,110 @@
+DOKUMENTASI DETEKSI DAN PERBAIKAN ERROR
+TUGAS PROYEK PENGEMBANGAN APLIKASI BERBASIS WEB #3
+
+Nama Mahasiswa : Nenda Sari
+NPM            : 2514101037
+Mata Kuliah    : Pengembangan Aplikasi Berbasis Web
+Semester       : 3
+
+
+1. ERROR MARKUP (HTML DOCTYPE)
+
+File           : Form-daftar.php
+Baris          : 1
+Kode Awal      : <DOCTYPE >
+Pesan Error    : Browser dapat menggunakan Quirks Mode.
+Jenis Error    : HTML Markup Error
+Penyebab       : Deklarasi DOCTYPE tidak ditulis sesuai standar HTML5.
+Perbaikan      : Mengganti deklarasi dengan format HTML5.
+Kode Baru      : <!DOCTYPE html>
+
+
+2. ERROR SYNTAX (VARIABLE DEFINITION)
+
+File           : proses-pendaftaran-2.php
+Baris          : Bagian pengambilan data sekolah_asal
+Kode Awal      : sekolah = $_POST['sekolah_asal'];
+Pesan Error    : Parse error: syntax error, unexpected token "="
+Jenis Error    : Syntax Error
+Penyebab       : Variabel sekolah tidak menggunakan tanda dollar ($).
+Perbaikan      : Menambahkan tanda dollar sebelum nama variabel.
+Kode Baru      : $sekolah = $_POST['sekolah_asal'];
+
+
+3. ERROR SQL (INSERT STATEMENT)
+
+File           : proses-pendaftaran-2.php
+Baris          : Bagian query INSERT
+Kode Awal      : INSERT INTO calon_siswa (...) VALUE (...)
+Pesan Error    : You have an error in your SQL syntax.
+Jenis Error    : SQL Syntax Error
+Penyebab       : Penulisan perintah INSERT menggunakan VALUE, bukan VALUES.
+Perbaikan      : Mengubah VALUE menjadi VALUES.
+Kode Baru      : INSERT INTO calon_siswa (...) VALUES (...);
+
+
+4. ERROR RUNTIME (DATABASE CONNECTION)
+
+File           : koneksi.php
+Baris          : Bagian konfigurasi password
+Kode Awal      : $password = "12345";
+Pesan Error    : Access denied for user 'root'@'localhost' (jika password tidak sesuai).
+Jenis Error    : Runtime Error
+Penyebab       : Password pada konfigurasi koneksi tidak sesuai dengan password MySQL lokal.
+Perbaikan      : Menyesuaikan password dengan konfigurasi MySQL.
+Kode Baru      : $password = ""; (jika menggunakan password kosong pada XAMPP).
+
+
+5. ERROR LOGIC (REDIRECT DESTINATION)
+
+File           : proses-pendaftaran-2.php
+Baris          : Bagian pengalihan halaman
+Kode Awal      : header('Location: index.php?status=sukses');
+Pesan Error    : 404 Not Found jika index.php tidak tersedia.
+Jenis Error    : Logic Error
+Penyebab       : Tujuan redirect mengarah ke index.php, sedangkan halaman formulir yang digunakan adalah Form-daftar.php.
+Perbaikan      : Mengubah tujuan redirect ke halaman formulir.
+Kode Baru      : header('Location: Form-daftar.php?status=sukses');
+
+
+6. ERROR RUNTIME (UNDEFINED ARRAY KEY)
+
+File           : proses-pendaftaran-2.php
+Baris          : Bagian pengambilan data jenis_kelamin
+Kode Awal      : $jenis_kelamin = $_POST['jenis_kelamin'];
+Pesan Error    : Warning: Undefined array key "jenis_kelamin".
+Jenis Error    : Runtime Warning
+Penyebab       : Data jenis_kelamin tidak terkirim apabila pengguna tidak memilih salah satu pilihan radio.
+Perbaikan      : Menggunakan null coalescing operator untuk menangani data yang belum dikirim.
+Kode Baru      : $jenis_kelamin = $_POST['jenis_kelamin'] ?? '';
+
+
+7. SECURITY VULNERABILITY (SQL INJECTION)
+
+File           : proses-pendaftaran-2.php
+Baris          : Bagian query INSERT
+Kode Awal      : Penggunaan variabel secara langsung dalam query SQL.
+Jenis Error    : Security Vulnerability
+Penyebab       : Data pengguna digabungkan langsung ke dalam query SQL sehingga berpotensi menimbulkan SQL Injection.
+Perbaikan      : Menggunakan Prepared Statements untuk memisahkan query dan data masukan.
+Kode Baru      : Menggunakan mysqli_prepare(), mysqli_stmt_bind_param(), dan mysqli_stmt_execute().
+
+
+8. ERROR VALIDASI (INPUT DATA)
+
+File           : Form-daftar.php dan proses-pendaftaran-2.php
+Baris          : Bagian formulir dan pengolahan data
+Kode Awal      : Input formulir belum dilengkapi validasi data yang memadai.
+Jenis Error    : Validation Error / Poor Practice
+Penyebab       : Pengguna dapat mengirimkan data kosong atau data yang tidak sesuai dengan ketentuan input.
+Perbaikan      : Menambahkan atribut required pada formulir serta validasi data pada sisi server.
+Kode Baru      : Menggunakan required pada elemen input dan validasi PHP sebelum data disimpan ke database.
+
+
+KESIMPULAN
+
+Berdasarkan pemeriksaan program, ditemukan beberapa kesalahan penulisan
+kode dan potensi masalah pada proses pengolahan data. Perbaikan dilakukan
+dengan memperbaiki sintaks PHP dan SQL, menyesuaikan konfigurasi database,
+memperbaiki tujuan redirect, serta menambahkan validasi dan keamanan
+pada proses penyimpanan data.
